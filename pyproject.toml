@@ -1,10 +1,10 @@
 [project]
 name = "gh-desk-widget"
-version = "0.1.0"
+version = "0.2.0"
 description = "Windows 11 desktop widget for latest GitHub commits and open pull requests"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["pillow>=11"]
 
 [project.gui-scripts]
 gh-widget = "gh_desk_widget.app:main"
