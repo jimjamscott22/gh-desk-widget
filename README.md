@@ -1,6 +1,7 @@
 # GitHub desktop widget for Windows 11
 
-A small dark card on your desktop with your latest commits and open pull requests.
+A white and terracotta card on your desktop with your latest commits and open pull
+requests, styled to match the Claude Changelog widget.
 It refreshes every 10 minutes, and clicking a row opens it on GitHub.
 
 ![widget](docs/widget.png)
@@ -19,9 +20,9 @@ It refreshes every 10 minutes, and clicking a row opens it on GitHub.
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
-The widget opens at the top right of your main screen. It also gets a Start menu
-entry and starts when you sign in. No admin rights are needed. If you move the
-folder, run the installer again.
+The widget opens near the top right of your main screen, just left of where the Claude
+Changelog widget sits. It also gets a Start menu entry and starts when you sign in. No
+admin rights are needed. If you move the folder, run the installer again.
 
 ### Include private repos
 
@@ -42,9 +43,12 @@ sends it only to `api.github.com`, and never saves it. A `GH_TOKEN` or
 
 - **Open a commit or PR:** click its row.
 - **Move it:** drag it. It remembers where you put it.
-- **Refresh:** click the arrow, or press `F5` after clicking the widget.
+- **Hide bot PRs:** click the gray pill to switch between "All PRs" and "No bots".
+- **Refresh:** click the round arrow, or press `F5` after clicking the widget.
 - **Menu:** right-click for "Always on top", "Hide bot PRs" and "Quit".
 - **Can't see it?** Open "GitHub widget" from the Start menu and it comes to the front.
+
+The widget stays behind your other windows, and Win+D shows it with the desktop.
 
 ## What it shows
 
@@ -77,5 +81,5 @@ uv run pytest
 uv run gh-widget
 ```
 
-It's Python and Tkinter with no other runtime dependencies. Settings are in
+It's Python and Tkinter, with Pillow for smooth shapes. Settings are in
 `%APPDATA%\gh-desk-widget\settings.json`.

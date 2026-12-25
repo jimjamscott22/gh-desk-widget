@@ -42,7 +42,10 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
     throw 'uv is not installed. Run "winget install --id=astral-sh.uv -e", open a new terminal, and try again.'
 }
 
-uv sync --project $PSScriptRoot --no-dev
+# uv reports progress on stderr, which Windows PowerShell can mistake for a failure.
+$ErrorActionPreference = 'Continue'
+uv sync --project $PSScriptRoot --no-dev --quiet
+$ErrorActionPreference = 'Stop'
 if ($LASTEXITCODE -ne 0) { throw 'uv could not set up the widget. See the message above.' }
 
 $links = @($menuLink)
@@ -58,12 +61,13 @@ foreach ($path in $links) {
     $link.TargetPath = $exe
     $link.Arguments = $WidgetArgs
     $link.WorkingDirectory = $PSScriptRoot
+    $link.IconLocation = Join-Path $PSScriptRoot 'docs\icon.ico'
     $link.Description = 'Latest GitHub commits and open pull requests'
     $link.Save()
 }
 
 Start-Process -FilePath $menuLink
-Write-Host 'Installed. The widget is at the top right of your main screen.'
+Write-Host 'Installed. The widget is on your desktop.'
 
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
     Write-Host 'Showing public repos only. For private ones: "winget install --id GitHub.cli -e", then "gh auth login".'
